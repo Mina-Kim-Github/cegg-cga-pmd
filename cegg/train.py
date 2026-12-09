@@ -1,8 +1,3 @@
-"""CGA-PMD: the training loop of Algorithm 1 and greedy evaluation.
-
-The policy is a softmax of the learned per-node advantage scaled by
-eta_k = beta_k / lambda_k, with beta_k = k+1 and lambda_k = lambda (k+1)^{3/2}.
-"""
 import copy
 import numpy as np
 import torch

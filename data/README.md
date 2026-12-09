@@ -23,15 +23,3 @@ The project asks to be cited as:
 > Transportation Networks for Research Core Team. *Transportation Networks for
 > Research*. https://github.com/bstabler/TransportationNetworks.
 > Accessed April 23, 2026.
-
-| File | Network | Nodes used | Role in the paper |
-|---|---|---|---|
-| `ChicagoSketch_net.tntp` | Chicago Sketch | BFS subgraphs, N = 50–300 | controlled scaling sweep, coupling sweep, reward-domain control |
-| `SiouxFalls_net.tntp` | Sioux Falls | 24 | real-network evaluation |
-| `EMA_net.tntp` | Eastern Massachusetts | 74 | real-network evaluation |
-| `Friedrichshain_net.tntp` | Berlin–Friedrichshain | 224 | real-network evaluation, physical-distance coupling |
-| `Tiergarten_net.tntp` | Berlin–Tiergarten | 359 | real-network evaluation |
-| `BerlinMitte_net.tntp` | Berlin–Mitte | 397 | real-network evaluation |
-
-Node counts are the nodes that appear in the link table; isolated nodes listed
-in the file header are not part of the graph the loader builds.

@@ -5,7 +5,7 @@ Reference implementation of **CGA-PMD** from the NeurIPS 2026 paper
 (Mina Kim, Guanghui Lan, Benoit Montreuil).
 
 A **Co-Evolving Graph Game (CEGG)** has two agents expanding two separate graphs:
-a demand node starts diffusing only once it is placed *and* a structurally coupled
+a demand node starts diffusing only once it is placed and a structurally coupled
 supply node has been placed as well. CGA-PMD pairs Φ-masked cross-graph attention
 with a deep-RL realization of policy mirror descent in dual-averaging form.
 
@@ -31,9 +31,6 @@ cegg/train.py   train_cga_pmd (Algorithm 1 of the paper) and greedy evaluation
 data/           the six TNTP road networks used in the paper
 ```
 
-This release contains the method itself. The baselines, the experiment drivers
-and the result files behind the paper's tables are not included.
-
 ## Use
 
 ```python
@@ -45,16 +42,11 @@ env_params = dict(T=30, p=0.004, q=0.3, i=0.02,
 
 G_D = bfs_subsample(load_tntp_raw('ChicagoSketch_net.tntp'), 50)
 G_S, supply = create_supply_network(G_D, 16, seed=42)
-phi = create_coupling(G_D, supply, max_dist=2)          # Φ: demand → supply partners
+phi = create_coupling(G_D, supply, max_dist=2)
 
 psi_D, psi_S, episodes = train_cga_pmd(G_D, G_S, phi, env_params)
 reward, _ = evaluate_cga_pmd(psi_D, psi_S, G_D, G_S, phi, env_params)
 ```
-
-`train_cga_pmd` follows Algorithm 1: it samples a joint rollout from
-softmax(η_k ψ̃) with η_k = β_k/λ_k, β_k = k+1 and λ_k = λ(k+1)^{3/2}, then takes
-one Adam step on the w_k-weighted policy gradient plus the return-regression term.
-Training stops on a patience of 100 episodes, at most 1000.
 
 ## Citation
 

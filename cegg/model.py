@@ -1,8 +1,3 @@
-"""CGA: GraphSAGE encoders with Phi-masked cross-graph attention.
-
-Each demand node attends only to the supply nodes structurally coupled to it,
-so the attention softmax is normalised over Phi(v) rather than over all of V2.
-"""
 import torch
 import torch.nn as nn
 import torch.nn.functional as F

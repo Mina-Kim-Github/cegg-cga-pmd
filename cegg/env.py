@@ -1,9 +1,3 @@
-"""CEGG environment: two coupled graphs, Bass diffusion on the demand graph.
-
-A demand node becomes operational only once it is placed and at least one of
-its coupling partners on the supply graph has been placed as well; diffusion
-then runs on the edges whose two endpoints are both operational.
-"""
 import numpy as np
 import networkx as nx
 import torch
